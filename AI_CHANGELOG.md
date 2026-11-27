@@ -2349,3 +2349,11 @@ ode --check src/handlers/blackjack.js en kingdoom-bot. El azar sigue usando Math
 - Astra (gpt-6-astra) emitió PASS sin hallazgos bloqueantes; Ponytail full mantuvo la allowlist mínima y excluyó backups, propuestas SQL, secretos y artefactos.
 - Validado con build, TypeScript dirigido, PGlite T2/T3/T4, matemáticas bancarias, RTP, diff check y escaneo de secretos. El TypeScript integral agotó el timeout y no quedó proceso activo; no se ejecutó staging ni smoke UI remoto.
 - No se aplicaron migraciones remotas ni hubo commit, push o deploy en esta revisión.
+
+### [2026-11-27] Línea de crédito bancaria verificada en Supabase
+- `supabase/migrations/20261023090000_bank_credit_limit.sql` conserva límites progresados y garantiza el rango server-side `1000000..5000000`, con default `1000000`, sin tocar oro, préstamos, exposición, cuotas ni intereses.
+- En `sibisgiwmgdrpfkzmkkw` se verificaron por consultas de solo lectura el esquema, los datos y `bank_apply_credit_progress`: las 57/57 cuentas están dentro del rango y actualmente tienen límite `1000000`.
+- `supabase/tests/bank_credit_limit_contract.sql` valida dinámicamente que existan cuentas, que ninguna esté fuera del rango, el default, el constraint y la ausencia de límites antiguos en la función.
+- Se alineó el snapshot mock de `BankSection` con `1000000` de límite y `999000` disponibles.
+- La versión `20261023090000` aún no figura en `supabase_migrations.schema_migrations`; antes de un futuro `supabase db push`, registrar el estado existente con `supabase migration repair --status applied 20261023090000`.
+- No hubo push ni deploy durante este cierre local.

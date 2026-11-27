@@ -129,12 +129,12 @@ function createBankerMockSnapshot(): BankSnapshot {
       depositInterestResidue: 12,
       depositBalanceGold: 4025,
       depositLastAccruedAt: now,
-      creditLimitGold: 5000,
+      creditLimitGold: 1000000,
       onTimeStreak: 4,
       creditTier: 1,
       lastDelinquencyAt: null,
     },
-    credit: { exposureGold: 1000, availableLimitGold: 4000, aprBps: 480 },
+    credit: { exposureGold: 1000, availableLimitGold: 999000, aprBps: 480 },
     loans: [
       {
         id: activeLoanId,

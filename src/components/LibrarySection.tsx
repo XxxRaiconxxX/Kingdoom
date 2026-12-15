@@ -128,33 +128,20 @@ function LoreSubSection() {
         <SectionHeader
           eyebrow="Facciones"
           title="Fuerzas del relato"
+          description="Despliega cada faccion para consultar su sintesis, historia, tacticas, equipo y relaciones diplomaticas."
         />
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {REALM_FACTIONS.map((faction) => (
-            <article
-              key={faction.name}
-              className="rounded-[1.5rem] border border-stone-800 bg-stone-950/45 p-5"
-            >
-              <h3 className="text-lg font-bold text-stone-100">{faction.name}</h3>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">
-                {faction.motto}
-              </p>
-              <div className="mt-3">
-                <ExpandableText text={faction.description} lines={3} />
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-6 space-y-3">
-          {FACTION_DOSSIERS.map((dossier) => (
-            <CollapsiblePanel
-              key={dossier.id}
-              title={dossier.name}
-              subtitle={`${dossier.motto} · ${dossier.alignedRealm}`}
-            >
-              <div className="grid gap-3">
-                <DossierBlock label="Lore e historia" text={dossier.history} />
+        <div className="mt-5 space-y-3">
+          {FACTION_DOSSIERS.map((dossier, index) => {
+            const summary = REALM_FACTIONS[index]?.description;
+            return (
+              <CollapsiblePanel
+                key={dossier.id}
+                title={dossier.name}
+                subtitle={`${dossier.motto} · ${dossier.alignedRealm}`}
+              >
+                <div className="grid gap-3">
+                  {summary ? <DossierBlock label="Resumen" text={summary} /> : null}
+                  <DossierBlock label="Lore e historia" text={dossier.history} />
                 <DossierBlock
                   label="Especializacion y combate"
                   text={`${dossier.specialization}\n\nTacticas: ${dossier.tactics}`}
@@ -208,7 +195,8 @@ function LoreSubSection() {
                 </div>
               </div>
             </CollapsiblePanel>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

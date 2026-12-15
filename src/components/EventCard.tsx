@@ -71,7 +71,7 @@ export function EventCard({
 
   return (
     <motion.article className="realm-event-card realm-adventure-card overflow-hidden rounded-2xl border" data-event-status={event.status} data-expanded={expanded}
-      layout="position" initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduceMotion ? 0 : 0.45 }}>
+      layout="position" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.3 }}>
       <div className="relative aspect-[16/10] bg-stone-950 lg:aspect-[16/9]">
         {!imageFailed && event.imageUrl ? (
           <img loading="lazy" decoding="async" 

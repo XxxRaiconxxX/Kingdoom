@@ -108,7 +108,7 @@ function mapMagicRow(row: MagicStyleRow): MagicStyle & {
     title: row.title,
     description: row.description,
     levels: row.levels ?? {},
-    categoryId: row.category_id,
+    categoryId: slugifyGrimoireId(row.category_id || row.category_title, "general"),
     categoryTitle: row.category_title,
     sortOrder: row.sort_order ?? 0,
   };
@@ -124,9 +124,14 @@ function cloneStaticCategories(): GrimoireCategory[] {
   }));
 }
 
-function mergeMagicRowsWithStatic(rows: MagicStyleRow[]): GrimoireCategory[] {
+export function mergeMagicRowsWithStatic(rows: MagicStyleRow[]): GrimoireCategory[] {
   const categories = cloneStaticCategories();
-  const categoryMap = new Map(categories.map((category) => [category.id, category]));
+  const categoryMap = new Map(
+    categories.map((category) => [
+      slugifyGrimoireId(category.id || category.title, "general"),
+      category,
+    ])
+  );
 
   rows.map(mapMagicRow).forEach((style) => {
     // Eliminar el estilo de todas las categorías para evitar duplicados si cambió de categoría
@@ -218,7 +223,7 @@ function mapFloraRow(row: FloraRow): FloraEntry {
 function buildMagicPayload(input: AdminMagicStyleInput) {
   return {
     id: input.id.trim(),
-    category_id: input.categoryId.trim(),
+    category_id: slugifyGrimoireId(input.categoryId || input.categoryTitle, "general"),
     category_title: input.categoryTitle.trim(),
     title: input.title.trim(),
     description: input.description.trim(),

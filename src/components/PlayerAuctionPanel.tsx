@@ -216,7 +216,9 @@ export function PlayerAuctionPanel() {
         <div className="text-xs leading-5 text-amber-200">
           <p className="font-extrabold uppercase tracking-wide">Reglas de Subastas en Vyralis</p>
           <p className="mt-1 opacity-90 font-medium">
-            El oro de tu puja se bloqueará temporalmente mientras seas el líder. Si otro aventurero supera tu oferta, tu oro te será **reembolsado de inmediato**. Se descuenta una única **comisión del 25% del valor base del ítem** no reembolsable al ingresar a la subasta.
+            El oro de tu puja se bloqueará temporalmente mientras seas el líder. Si otro aventurero supera tu oferta, tu oro te será{" "}
+            <strong className="font-bold text-amber-100">reembolsado de inmediato</strong>. Se descuenta una única{" "}
+            <strong className="font-bold text-amber-100">comisión del 25% del valor base del ítem</strong> no reembolsable al ingresar a la subasta.
           </p>
         </div>
       </div>

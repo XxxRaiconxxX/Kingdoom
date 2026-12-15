@@ -1112,8 +1112,8 @@ function MissionCard({
 
   return (
     <motion.article className="realm-mission-card realm-adventure-card rounded-2xl border p-5" data-difficulty={mission.difficulty} data-expanded={showMissionDetails}
-      layout="position" initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }} exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }} transition={{ duration: reduceMotion ? 0 : 0.45 }}>
+      layout="position" initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }} transition={{ duration: reduceMotion ? 0 : 0.3 }}>
       <div className="realm-card-insignia" aria-hidden="true"><Swords /></div>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

@@ -2367,3 +2367,8 @@ ode --check src/handlers/blackjack.js en kingdoom-bot. El azar sigue usando Math
 - El flujo de resize asigna canvas.width/height (limpia el buffer) y solo redibujaba en fase betting; un resize durante una ronda activa dejaba el grafico en blanco. Ajustado para redibujar el ultimo punto en cualquier fase y reiniciar a 1x al volver a betting.
 - Reproduccion local con Firefox BiDi y fixture sin RPC: en fase rising, el resize deja 5626 -> 0 pixeles ambar sin parche; con parche conserva el grafico (5647 -> 8412 pixeles y un nuevo trazo). Viewport 390x844 -> 844x390, sin errores JS del componente. En produccion sin perfil, Multi solo muestra el placeholder y no monta canvas; no se hizo apuesta real ni cambio de saldo.
 - npm run build OK. npx tsc --noEmit sigue fallando en src/utils/grimoireContent.test.ts:39 (matcher toHaveLength), ajeno al cambio. El ajuste se limita al canvas; no modifica RPC ni logica economica.
+
+### [2026-12-20] Gate TypeScript y regresion de Multi
+- Completada la firma toHaveLength en src/vitest.d.ts, sin cambiar el comportamiento del test de Grimorio.
+- Nueva prueba de navegador scripts/check-multi-resize.mjs: componente real, sesion y RPC simulados, sin red de produccion ni apuestas. Version anterior: 5566 -> 0 pixeles ambar tras resize (exit 1); version actual: 5455 -> 7563 y nuevo trazo (exit 0).
+- Validacion: Vitest focalizado 1/1, npx tsc --noEmit y npm run build, todos exit 0. Firefox y Vite de la prueba se cierran al terminar.

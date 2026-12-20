@@ -6,6 +6,7 @@ declare module "vitest" {
 
   export function expect<T>(actual: T): {
     toBe(expected: T): void;
+    toHaveLength(expected: number): void;
     toBeGreaterThanOrEqual(expected: number): void;
     toBeLessThanOrEqual(expected: number): void;
   };

@@ -259,10 +259,9 @@ export function TavernCrash() {
               const ctx = canvas.getContext("2d");
               if (ctx) {
                   ctx.scale(dpr, dpr);
-                  // Refresh draw if betting
-                  if (statusRef.current === "betting") {
-                      drawGraph(ctx, rect.width, rect.height, 1, 0);
-                  }
+                  const lastPoint = pointsRef.current[pointsRef.current.length - 1];
+                  const point = statusRef.current === "betting" ? { time: 0, multiplier: 1 } : lastPoint;
+                  drawGraph(ctx, rect.width, rect.height, point?.multiplier ?? 1, point?.time ?? 0);
               }
           }
       };

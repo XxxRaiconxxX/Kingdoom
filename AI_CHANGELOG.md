@@ -2357,3 +2357,8 @@ ode --check src/handlers/blackjack.js en kingdoom-bot. El azar sigue usando Math
 - Se alineó el snapshot mock de `BankSection` con `1000000` de límite y `999000` disponibles.
 - La versión `20261023090000` aún no figura en `supabase_migrations.schema_migrations`; antes de un futuro `supabase db push`, registrar el estado existente con `supabase migration repair --status applied 20261023090000`.
 - No hubo push ni deploy durante este cierre local.
+
+### [2026-12-20] El Multiplicador: preservar el grafico al redimensionar
+- El flujo de resize asigna canvas.width/height (limpia el buffer) y solo redibujaba en fase betting; un resize durante una ronda activa dejaba el grafico en blanco. Ajustado para redibujar el ultimo punto en cualquier fase y reiniciar a 1x al volver a betting.
+- Reproduccion local con Firefox BiDi y fixture sin RPC: en fase rising, el resize deja 5626 -> 0 pixeles ambar sin parche; con parche conserva el grafico (5647 -> 8412 pixeles y un nuevo trazo). Viewport 390x844 -> 844x390, sin errores JS del componente. En produccion sin perfil, Multi solo muestra el placeholder y no monta canvas; no se hizo apuesta real ni cambio de saldo.
+- npm run build OK. npx tsc --noEmit sigue fallando en src/utils/grimoireContent.test.ts:39 (matcher toHaveLength), ajeno al cambio. El ajuste se limita al canvas; no modifica RPC ni logica economica.

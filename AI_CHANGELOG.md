@@ -2372,3 +2372,7 @@ ode --check src/handlers/blackjack.js en kingdoom-bot. El azar sigue usando Math
 - Completada la firma toHaveLength en src/vitest.d.ts, sin cambiar el comportamiento del test de Grimorio.
 - Nueva prueba de navegador scripts/check-multi-resize.mjs: componente real, sesion y RPC simulados, sin red de produccion ni apuestas. Version anterior: 5566 -> 0 pixeles ambar tras resize (exit 1); version actual: 5455 -> 7563 y nuevo trazo (exit 0).
 - Validacion: Vitest focalizado 1/1, npx tsc --noEmit y npm run build, todos exit 0. Firefox y Vite de la prueba se cierran al terminar.
+
+### [2026-12-20] Preflight QA movil y triaje de 83 PR
+- Mobile: dependencias Expo instaladas fuera del repositorio (731 paquetes); npm run mobile:typecheck paso con exit 0 y el enlace temporal node_modules se retiro. ADB no detecto dispositivos; la QA manual de sesion, mercado, inventario, bolsa y minijuegos queda pendiente de dispositivo o staging seguro.
+- PR: inventariadas 83 abiertas (79 normales, 4 borradores), con 50 diffs HTTP y 33 refs Git por limite HTTP 429; no se cerro ni fusiono ninguna. Informe y criterios de triaje en docs/qa/kingdoom-followup-2026-12-20.md.

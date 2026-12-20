@@ -187,7 +187,7 @@ begin
 
   insert into public.player_scratch_daily_totals (player_id, date_key, gross_wins)
   values (v_player.id, v_date_key, 0)
-  on conflict (player_id, date_key) do nothing;
+  on conflict on constraint player_scratch_daily_totals_pkey do nothing;
 
   select *
   into v_daily_state

@@ -2358,6 +2358,11 @@ ode --check src/handlers/blackjack.js en kingdoom-bot. El azar sigue usando Math
 - La versión `20261023090000` aún no figura en `supabase_migrations.schema_migrations`; antes de un futuro `supabase db push`, registrar el estado existente con `supabase migration repair --status applied 20261023090000`.
 - No hubo push ni deploy durante este cierre local.
 
+### [2026-12-20] Rasca y gana: correccion del conflicto ambiguo date_key
+- Evidencia en postgres_logs (SQLSTATE 42702, 2026-12-19 23:19:38.938 UTC): la RPC play_scratch_batch fallo en el objetivo `ON CONFLICT (player_id, date_key)`, en conflicto con el parametro de salida date_key.
+- Cambiado a `ON CONFLICT ON CONSTRAINT player_scratch_daily_totals_pkey DO NOTHING`. Migracion `20261220001721_fix_scratch_date_key_conflict_target` aplicada y verificada en la funcion remota y schema_migrations.
+- Sin apuesta de produccion ni cambios manuales de saldo. `npm run build` OK; `npx tsc --noEmit` aun fallaba en el matcher toHaveLength de `src/utils/grimoireContent.test.ts` al verificar esta correccion.
+
 ### [2026-12-20] El Multiplicador: preservar el grafico al redimensionar
 - El flujo de resize asigna canvas.width/height (limpia el buffer) y solo redibujaba en fase betting; un resize durante una ronda activa dejaba el grafico en blanco. Ajustado para redibujar el ultimo punto en cualquier fase y reiniciar a 1x al volver a betting.
 - Reproduccion local con Firefox BiDi y fixture sin RPC: en fase rising, el resize deja 5626 -> 0 pixeles ambar sin parche; con parche conserva el grafico (5647 -> 8412 pixeles y un nuevo trazo). Viewport 390x844 -> 844x390, sin errores JS del componente. En produccion sin perfil, Multi solo muestra el placeholder y no monta canvas; no se hizo apuesta real ni cambio de saldo.
